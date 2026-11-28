@@ -1,0 +1,161 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: $bg-page;
+  color: $text;
+  font-family: "Trebuchet MS", Arial, sans-serif;
+  a { @include link-reset($text); }
+}
+
+.page { max-width: 1000px; margin: 0 auto; }
+
+/* ---------- шапка ---------- */
+.header {
+  @include flex(row, space-between, center);
+  background: $bg-header;
+  padding: 10px 16px;
+
+  .logo {
+    font-size: 30px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    span { color: $accent; }
+  }
+
+  .menu {
+    @include flex(row, flex-start, center);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    gap: 14px;
+    flex-wrap: wrap;
+
+    li a {
+      font-size: 12px;
+      font-weight: bold;
+      text-transform: uppercase;
+    }
+  }
+
+  .auth {
+    @include flex(row, flex-start, center);
+    gap: 16px;
+    font-size: 12px;
+    a { font-weight: bold; }
+  }
+}
+
+/* ---------- секції ---------- */
+.section {
+  margin-top: 2px;
+
+  &__bar {
+    @include flex(row, space-between, center);
+    background: $bg-bar;
+    padding: 12px 20px;
+    font-weight: bold;
+
+    h2 { margin: 0; font-size: 16px; }
+    .all { font-size: 13px; font-weight: normal; color: $text-muted; }
+  }
+
+  &--films .section__row { background: $bg-row-films; }
+
+  &--serials {
+    .section__bar { background: $bg-bar-serials; }
+    .section__row { background: $bg-row-serials; }
+  }
+}
+
+.section__row {
+  position: relative;
+  padding: 16px 28px 12px;
+}
+
+/* ---------- стрічка карток ---------- */
+.cards {
+  @include flex(row);
+  gap: $gap;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}
+
+.card {
+  flex: 0 0 $card-w;
+  width: $card-w;
+
+  a { display: block; }
+
+  &__poster {
+    position: relative;
+    height: $card-h;
+    border-radius: 3px;
+    overflow: hidden;
+    background: linear-gradient(160deg, #3b4a63, #1d2433);
+
+    img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  }
+
+  &__badge {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 3px 4px;
+    background: $badge;
+    font-size: 9px;
+    text-align: center;
+    font-weight: bold;
+  }
+
+  &__title {
+    margin-top: 6px;
+    font-size: 12px;
+    line-height: 1.25;
+  }
+}
+
+/* ---------- стрілки ---------- */
+.arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 24px;
+  height: 60px;
+  border: 0;
+  background: transparent;
+  color: $text-muted;
+  font-size: 28px;
+  cursor: pointer;
+  &:hover { color: $text; }
+  &--prev { left: 0; }
+  &--next { right: 0; }
+}
+
+/* ---------- низ ---------- */
+.bottom {
+  @include flex(row, space-between, center);
+  background: $bg-header;
+  margin-top: 2px;
+  padding: 14px 20px;
+  font-weight: bold;
+
+  .news { font-size: 16px; }
+  .comments { font-size: 18px; }
+  .all { font-size: 13px; font-weight: normal; color: $text-muted; }
+}
+
+/* ---------- адаптивність ---------- */
+@media (max-width: 700px) {
+  .header { flex-direction: column; gap: 10px; }
+  .bottom { flex-direction: column; gap: 8px; }
+}

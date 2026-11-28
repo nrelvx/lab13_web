@@ -1,0 +1,218 @@
+@charset "UTF-8";
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #1a1b20;
+  color: #e8e8ea;
+  font-family: "Trebuchet MS", Arial, sans-serif;
+}
+body a {
+  color: #e8e8ea;
+  text-decoration: none;
+}
+body a:hover {
+  color: #e8504a;
+}
+
+.page {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+/* ---------- шапка ---------- */
+.header {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  background: #101114;
+  padding: 10px 16px;
+}
+.header .logo {
+  font-size: 30px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+.header .logo span {
+  color: #e8504a;
+}
+.header .menu {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
+  align-items: center;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.header .menu li a {
+  font-size: 12px;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+.header .auth {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 16px;
+  font-size: 12px;
+}
+.header .auth a {
+  font-weight: bold;
+}
+
+/* ---------- секції ---------- */
+.section {
+  margin-top: 2px;
+}
+.section__bar {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  background: #2a2b31;
+  padding: 12px 20px;
+  font-weight: bold;
+}
+.section__bar h2 {
+  margin: 0;
+  font-size: 16px;
+}
+.section__bar .all {
+  font-size: 13px;
+  font-weight: normal;
+  color: #b9bbc4;
+}
+.section--films .section__row {
+  background: #1d1e24;
+}
+.section--serials .section__bar {
+  background: #2b3a4c;
+}
+.section--serials .section__row {
+  background: #1f2a38;
+}
+
+.section__row {
+  position: relative;
+  padding: 16px 28px 12px;
+}
+
+/* ---------- стрічка карток ---------- */
+.cards {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
+  align-items: stretch;
+  gap: 16px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+.cards::-webkit-scrollbar {
+  display: none;
+}
+
+.card {
+  flex: 0 0 107px;
+  width: 107px;
+}
+.card a {
+  display: block;
+}
+.card__poster {
+  position: relative;
+  height: 162px;
+  border-radius: 3px;
+  overflow: hidden;
+  background: linear-gradient(160deg, #3b4a63, #1d2433);
+}
+.card__poster img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.card__badge {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 3px 4px;
+  background: #b5483f;
+  font-size: 9px;
+  text-align: center;
+  font-weight: bold;
+}
+.card__title {
+  margin-top: 6px;
+  font-size: 12px;
+  line-height: 1.25;
+}
+
+/* ---------- стрілки ---------- */
+.arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 24px;
+  height: 60px;
+  border: 0;
+  background: transparent;
+  color: #b9bbc4;
+  font-size: 28px;
+  cursor: pointer;
+}
+.arrow:hover {
+  color: #e8e8ea;
+}
+.arrow--prev {
+  left: 0;
+}
+.arrow--next {
+  right: 0;
+}
+
+/* ---------- низ ---------- */
+.bottom {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  background: #101114;
+  margin-top: 2px;
+  padding: 14px 20px;
+  font-weight: bold;
+}
+.bottom .news {
+  font-size: 16px;
+}
+.bottom .comments {
+  font-size: 18px;
+}
+.bottom .all {
+  font-size: 13px;
+  font-weight: normal;
+  color: #b9bbc4;
+}
+
+/* ---------- адаптивність ---------- */
+@media (max-width: 700px) {
+  .header {
+    flex-direction: column;
+    gap: 10px;
+  }
+  .bottom {
+    flex-direction: column;
+    gap: 8px;
+  }
+}
